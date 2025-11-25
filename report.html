@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Pit Hole - Clean City</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #FF6B9D;
+            --accent: #4ECDC4;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Light Theme (Default) */
+        .light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Theme */
+        .dark-theme {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8b8;
+            --border-color: #2d3748;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Blue Theme */
+        .blue-theme {
+            --bg-primary: #1e3a8a;
+            --bg-secondary: #1e40af;
+            --bg-card: #3b82f6;
+            --text-primary: #ffffff;
+            --text-secondary: #dbeafe;
+            --border-color: #60a5fa;
+            --shadow-color: rgba(30, 58, 138, 0.3);
+            --primary: #3b82f6;
+            --secondary: #60a5fa;
+        }
+
+        /* Green Theme */
+        .green-theme {
+            --bg-primary: #065f46;
+            --bg-secondary: #047857;
+            --bg-card: #10b981;
+            --text-primary: #ffffff;
+            --text-secondary: #d1fae5;
+            --border-color: #34d399;
+            --shadow-color: rgba(6, 95, 70, 0.3);
+            --primary: #10b981;
+            --secondary: #34d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Report Page Specific Styles */
+        .report-page {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .report-navbar {
+            background: var(--gradient);
+            padding: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .report-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .report-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            font-size: 2.2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-secondary);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .camera-section {
+            text-align: center;
+            margin: 2.5rem 0;
+            padding: 2.5rem;
+            border: 3px dashed var(--border-color);
+            border-radius: 15px;
+            background: var(--bg-secondary);
+            transition: var(--transition);
+        }
+
+        .camera-section:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .camera-section h3 {
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        #cameraPreview {
+            max-width: 100%;
+            max-height: 400px;
+            margin: 1.5rem 0;
+            display: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .report-btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 6px 20px rgba(138, 43, 226, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2ecc71);
+            color: white;
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+            color: white;
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .location-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-info h4::before {
+            content: '📍';
+            font-size: 1.2rem;
+        }
+
+        #locationStatus {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .status-message {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Severity Level Styling */
+        #severity {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        #severity option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 10px;
+        }
+
+        /* Camera Animation */
+        @keyframes cameraFlash {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .camera-flash {
+            animation: cameraFlash 0.5s ease-in-out;
+        }
+
+        /* Theme Selection Modal */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .settings-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .settings-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .settings-modal.active .settings-content {
+            transform: translateY(0);
+        }
+
+        .settings-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-header h2 {
+            margin: 0;
+        }
+
+        .close-settings {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .settings-body {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .theme-option {
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .theme-option:hover {
+            background: #f5f5f5;
+        }
+
+        .theme-preview {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 2px solid transparent;
+        }
+
+        .theme-option.active .theme-preview {
+            border-color: var(--primary);
+        }
+
+        .light-theme-preview {
+            background: #f8f9fa;
+        }
+
+        .dark-theme-preview {
+            background: #1a1a2e;
+        }
+
+        .blue-theme-preview {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+        }
+
+        .green-theme-preview {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        /* Colorful elements for report page */
+        .report-highlight {
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+
+        .severity-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .severity-low { background: var(--success); }
+        .severity-medium { background: var(--warning); }
+        .severity-high { background: #e67e22; }
+        .severity-critical { background: var(--danger); }
+
+        /* Theme transition animations */
+        .theme-transition {
+            transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .report-container {
+                margin: 1rem auto;
+                padding: 0 1rem;
+            }
+            
+            .report-card {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .report-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .camera-section {
+                padding: 1.5rem;
+            }
+            
+            .theme-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="report-page light-theme theme-transition">
+    <!-- Navigation -->
+    <nav class="navbar report-navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Clean <span>City</span></a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#features"><i class="fas fa-star"></i> Features</a>
+                <a href="index.html#how-it-works"><i class="fas fa-play-circle"></i> How It Works</a>
+                <a href="#" id="themeToggleBtn"><i class="fas fa-palette"></i> Theme</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Report Form -->
+    <div class="report-container">
+        <div class="report-card">
+            <h1 class="form-title">
+                <i class="fas fa-flag"></i> Report a Pit Hole
+                <span class="report-highlight">Clean City</span>
+            </h1>
+            
+            <!-- Status Messages -->
+            <div id="statusMessage" class="status-message"></div>
+            
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="address">
+                        <i class="fas fa-map-marker-alt"></i> Full Address 
+                        <span class="report-highlight">Required</span>
+                    </label>
+                    <input type="text" id="address" name="address" required 
+                           placeholder="🏠 Enter the exact location of the pit hole">
+                </div>
+
+                <div class="form-group">
+                    <label for="landmark">
+                        <i class="fas fa-landmark"></i> Nearest Landmark
+                    </label>
+                    <input type="text" id="landmark" name="landmark" 
+                           placeholder="🏛️ e.g., Near Central Park, Opposite Mall">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i> Description
+                    </label>
+                    <textarea id="description" name="description" 
+                              placeholder="📝 Describe the pit hole size, depth, and any safety concerns"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">
+                        <i class="fas fa-exclamation-triangle"></i> Severity Level
+                    </label>
+                    <select id="severity" name="severity">
+                        <option value="low">
+                            <span class="severity-indicator severity-low"></span>
+                            Low - Small, less dangerous
+                        </option>
+                        <option value="medium">
+                            <span class="severity-indicator severity-medium"></span>
+                            Medium - Moderate size, concerning
+                        </option>
+                        <option value="high">
+                            <span class="severity-indicator severity-high"></span>
+                            High - Large, very dangerous
+                        </option>
+                        <option value="critical">
+                            <span class="severity-indicator severity-critical"></span>
+                            Critical - Emergency situation
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Camera Section -->
+                <div class="camera-section">
+                    <h3><i class="fas fa-camera"></i> Take Picture of Pit Hole</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Capture a clear photo for better verification</p>
+                    
+                    <video id="cameraView" autoplay playsinline style="max-width: 100%; display: none; border-radius: 12px;"></video>
+                    <canvas id="cameraCanvas" style="display: none;"></canvas>
+                    <img id="cameraPreview" alt="Captured image preview">
+                    
+                    <div class="button-group">
+                        <button type="button" class="report-btn btn-primary" id="startCamera">
+                            <i class="fas fa-camera"></i> Start Camera
+                        </button>
+                        <button type="button" class="report-btn btn-success" id="captureBtn" style="display: none;">
+                            <i class="fas fa-camera-retro"></i> Capture Photo
+                        </button>
+                        <button type="button" class="report-btn btn-danger" id="retakeBtn" style="display: none;">
+                            <i class="fas fa-redo"></i> Retake Photo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Location Information -->
+                <div class="location-info">
+                    <h4><i class="fas fa-map-pin"></i> Location Details</h4>
+                    <p id="locationStatus">
+                        <i class="fas fa-sync fa-spin"></i> Getting your location...
+                    </p>
+                    <input type="hidden" id="latitude" name="latitude">
+                    <input type="hidden" id="longitude" name="longitude">
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="loading" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p style="color: var(--text-secondary);"><i class="fas fa-paper-plane"></i> Submitting your report to Clean City...</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group">
+                    <button type="submit" class="report-btn btn-primary" style="width: 100%; padding: 18px; font-size: 1.1rem;" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Report to Clean City
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Theme Selection Modal -->
+    <div class="settings-modal" id="themeModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2><i class="fas fa-palette"></i> Choose Theme</h2>
+                <button class="close-settings" id="closeThemeBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-body">
+                <div class="theme-options">
+                    <div class="theme-option" data-theme="light">
+                        <div class="theme-preview light-theme-preview"></div>
+                        <p><i class="fas fa-sun"></i> Light</p>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-preview dark-theme-preview"></div>
+                        <p><i class="fas fa-moon"></i> Dark</p>
+                    </div>
+                    <div class="theme-option" data-theme="blue">
+                        <div class="theme-preview blue-theme-preview"></div>
+                        <p><i class="fas fa-tint"></i> Blue</p>
+                    </div>
+                    <div class="theme-option" data-theme="green">
+                        <div class="theme-preview green-theme-preview"></div>
+                        <p><i class="fas fa-leaf"></i> Green</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const cameraView = document.getElementById('cameraView');
+        const cameraCanvas = document.getElementById('cameraCanvas');
+        const cameraPreview = document.getElementById('cameraPreview');
+        const startCameraBtn = document.getElementById('startCamera');
+        const captureBtn = document.getElementById('captureBtn');
+        const retakeBtn = document.getElementById('retakeBtn');
+        const reportForm = document.getElementById('reportForm');
+        const locationStatus = document.getElementById('locationStatus');
+        const latitudeInput = document.getElementById('latitude');
+        const longitudeInput = document.getElementById('longitude');
+        const statusMessage = document.getElementById('statusMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const submitBtn = document.getElementById('submitBtn');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeModal = document.getElementById('themeModal');
+        const closeThemeBtn = document.getElementById('closeThemeBtn');
+        const themeOptions = document.querySelectorAll('.theme-option');
+
+        let stream = null;
+        let capturedImage = null;
+
+        // Initialize the application
+        function init() {
+            loadTheme();
+            getLocation();
+            initEventListeners();
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Camera functionality
+            startCameraBtn.addEventListener('click', startCamera);
+            captureBtn.addEventListener('click', capturePhoto);
+            retakeBtn.addEventListener('click', retakePhoto);
+            
+            // Form submission
+            reportForm.addEventListener('submit', submitReport);
+            
+            // Theme functionality
+            themeToggleBtn.addEventListener('click', () => themeModal.classList.add('active'));
+            closeThemeBtn.addEventListener('click', () => themeModal.classList.remove('active'));
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', () => selectTheme(option.dataset.theme));
+            });
+            
+            // Close theme modal when clicking outside
+            themeModal.addEventListener('click', (e) => {
+                if (e.target === themeModal) themeModal.classList.remove('active');
+            });
+        }
+
+        // Theme Management
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('cleanCityTheme') || 'light';
+            selectTheme(savedTheme);
+        }
+
+        function selectTheme(theme) {
+            document.body.className = `report-page theme-transition ${theme}-theme`;
+            
+            // Update active theme option
+            themeOptions.forEach(option => {
+                option.classList.toggle('active', option.dataset.theme === theme);
+            });
+            
+            // Save theme preference
+            localStorage.setItem('cleanCityTheme', theme);
+            
+            // Close theme modal
+            themeModal.classList.remove('active');
+        }
+
+        // Get User Location
+        function getLocation() {
+            if (navigator.geolocation) {
+                locationStatus.innerHTML = '<i class="fas fa-sync fa-spin"></i> Getting your location...';
+                
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        latitudeInput.value = lat;
+                        longitudeInput.value = lng;
+                        
+                        locationStatus.innerHTML = 
+                            `<i class="fas fa-check-circle" style="color: var(--success);"></i> 
+                             Location captured: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+                        
+                        getAddressFromCoordinates(lat, lng);
+                    },
+                    (error) => {
+                        console.error('Error getting location:', error);
+                        locationStatus.innerHTML = 
+                            `<i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> 
+                             Unable to get location. Please enter address manually.`;
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 60000
+                    }
+                );
+            } else {
+                locationStatus.innerHTML = 
+                    `<i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> 
+                     Geolocation is not supported by this browser.`;
+            }
+        }
+
+        // Simulated reverse geocoding
+        function getAddressFromCoordinates(lat, lng) {
+            const addressInput = document.getElementById('address');
+            if (!addressInput.value) {
+                addressInput.value = `Near coordinates: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+            }
+        }
+
+        // Camera Functions
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'environment',
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                
+                cameraView.srcObject = stream;
+                cameraView.style.display = 'block';
+                startCameraBtn.style.display = 'none';
+                captureBtn.style.display = 'inline-block';
+                cameraPreview.style.display = 'none';
+                retakeBtn.style.display = 'none';
+                
+                showMessage('Camera started successfully! Point at the pit hole and capture a clear photo.', 'success');
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                showMessage('Error accessing camera. Please ensure you have granted camera permissions.', 'error');
+            }
+        }
+
+        function capturePhoto() {
+            try {
+                const videoWidth = cameraView.videoWidth;
+                const videoHeight = cameraView.videoHeight;
+                
+                cameraCanvas.width = videoWidth;
+                cameraCanvas.height = videoHeight;
+                
+                const context = cameraCanvas.getContext('2d');
+                context.drawImage(cameraView, 0, 0, videoWidth, videoHeight);
+                
+                capturedImage = cameraCanvas.toDataURL('image/jpeg', 0.8);
+                
+                cameraPreview.src = capturedImage;
+                cameraPreview.style.display = 'block';
+                cameraPreview.classList.add('camera-flash');
+                cameraView.style.display = 'none';
+                captureBtn.style.display = 'none';
+                retakeBtn.style.display = 'inline-block';
+                
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+                
+                setTimeout(() => {
+                    cameraPreview.classList.remove('camera-flash');
+                }, 500);
+                
+                showMessage('Photo captured successfully! You can retake if needed.', 'success');
+            } catch (err) {
+                console.error('Error capturing photo:', err);
+                showMessage('Error capturing photo. Please try again.', 'error');
+            }
+        }
+
+        function retakePhoto() {
+            cameraPreview.style.display = 'none';
+            retakeBtn.style.display = 'none';
+            startCameraBtn.style.display = 'inline-block';
+            capturedImage = null;
+            
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+
+        // Form Submission
+        async function submitReport(e) {
+            e.preventDefault();
+            
+            const address = document.getElementById('address').value.trim();
+            if (!address) {
+                showMessage('Please enter the pit hole location address.', 'error');
+                return;
+            }
+            
+            if (!capturedImage) {
+                showMessage('Please capture a photo of the pit hole before submitting.', 'error');
+                return;
+            }
+
+            if (!latitudeInput.value || !longitudeInput.value) {
+                showMessage('Please wait for location detection or enter coordinates manually.', 'error');
+                return;
+            }
+
+            // Show loading state
+            loadingSpinner.style.display = 'block';
+            submitBtn.disabled = true;
+
+            try {
+                // Prepare form data
+                const formData = new FormData();
+                formData.append('address', address);
+                formData.append('landmark', document.getElementById('landmark').value);
+                formData.append('description', document.getElementById('description').value);
+                formData.append('severity', document.getElementById('severity').value);
+                formData.append('latitude', latitudeInput.value);
+                formData.append('longitude', longitudeInput.value);
+                formData.append('timestamp', new Date().toISOString());
+                
+                // Convert base64 image to blob
+                const blob = dataURLtoBlob(capturedImage);
+                formData.append('image', blob, 'pit-hole.jpg');
+
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                showMessage('✅ Report submitted successfully to Clean City! Our team will verify and dispatch cleanup crew within 2-3 hours.', 'success');
+                resetForm();
+                
+            } catch (error) {
+                console.error('Error submitting report:', error);
+                showMessage('❌ Error submitting report to Clean City. Please try again.', 'error');
+            } finally {
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+
+        function resetForm() {
+            reportForm.reset();
+            cameraPreview.style.display = 'none';
+            retakeBtn.style.display = 'none';
+            startCameraBtn.style.display = 'inline-block';
+            capturedImage = null;
+            
+            // Re-get location
+            getLocation();
+        }
+
+        // Utility Functions
+        function dataURLtoBlob(dataURL) {
+            try {
+                const byteString = atob(dataURL.split(',')[1]);
+                const mimeString = dataURL.split(',')[0].split(':')[1].split(';')[0];
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                return new Blob([ab], { type: mimeString });
+            } catch (err) {
+                console.error('Error converting image to blob:', err);
+                return null;
+            }
+        }
+
+        function showMessage(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+            statusMessage.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
